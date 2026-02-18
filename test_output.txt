@@ -1,0 +1,27 @@
+FAIL tests/integration/api.test.js (6.418 s)
+  Integration System Test
+    ✓ should generate and process an event (2030 ms)
+    ✕ should handle idempotency (duplicate events) (4025 ms)
+
+  ● Integration System Test › should handle idempotency (duplicate events)
+
+    expect(received).toBe(expected) // Object.is equality
+
+    Expected: 2
+    Received: 6
+
+      87 |         const processedRes2 = await api.get('/events/processed');
+      88 |         const countTotal = processedRes2.body.filter(e => e.userId === 'idempotency-user').length;
+    > 89 |         expect(countTotal).toBe(2);
+         |                            ^
+      90 |     });
+      91 | });
+      92 |
+
+      at Object.toBe (tests/integration/api.test.js:89:28)
+
+Test Suites: 1 failed, 1 total
+Tests:       1 failed, 1 passed, 2 total
+Snapshots:   0 total
+Time:        6.452 s, estimated 7 s
+Ran all test suites matching /tests\/integration\/api.test.js/i.
